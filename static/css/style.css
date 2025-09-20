@@ -1,0 +1,34 @@
+/* style.css */
+
+/* Your existing reset/typography (if you still need it) */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+/* Toast notifications */
+.toast-item {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.toast-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.toast-item.hide {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+/* (Optional) your job-card overrides, if you want them */
+.job-card {
+  /* If you’re using Tailwind for most spacing/padding, you can remove these */
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}

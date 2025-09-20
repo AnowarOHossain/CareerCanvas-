@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}CareerCanvas{% endblock %}</title>
+
+  <!-- Fonts & Icons -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+  <!-- Custom JS (to handle toasts & search) -->
+  <script src="{% static 'js/script.js' %}" defer></script>
+</head>
+<body class="font-inter bg-gradient-to-b from-blue-50 to-purple-50 text-gray-800 antialiased">
+
+  <!-- NAVIGATION -->
+  <nav class="sticky top-0 z-50 bg-gradient-to-r from-purple-700 via-blue-900 to-indigo-800 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="{% url 'home' %}" class="text-2xl font-bold hover:text-yellow-300">CareerCanvas</a>
+      <div class="space-x-6">
+        <a href="{% url 'home' %}" class="hover:text-yellow-300">Home</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'job_create' %}" class="hover:text-yellow-300">Post Job</a>
+          <form action="{% url 'logout' %}" method="POST" class="inline">
+            {% csrf_token %}
+            <button type="submit" class="hover:text-yellow-300">Logout</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}" class="hover:text-yellow-300">Login</a>
+          <a href="{% url 'register' %}" class="hover:text-yellow-300">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOAST CONTAINER -->
+  <div
+    id="toast-container"
+    class="fixed inset-0 flex items-start justify-center pt-20 px-4 pointer-events-none z-50"
+  >
+    {% for message in messages %}
+      <div
+        class="toast-item pointer-events-auto flex items-center space-x-3 px-4 py-3 rounded-lg shadow-lg text-sm
+               {% if message.tags == 'success' %}
+                 bg-green-500 text-white
+               {% else %}
+                 bg-red-500 text-white
+               {% endif %}"
+        role="alert"
+      >
+        <i class="fas {% if message.tags == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %}"></i>
+        <span>{{ message }}</span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 py-10">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gradient-to-r from-indigo-800 via-purple-800 to-blue-900 text-white py-6">
+    <div class="max-w-7xl mx-auto text-center text-sm">
+      &copy; 2025 CareerCanvas. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

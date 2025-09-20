@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}{{ job.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-gradient-to-br from-purple-700 via-blue-900 to-indigo-800 text-white rounded-2xl shadow-2xl p-8 mt-10">
+  <div class="mb-6">
+    <h1 class="text-3xl font-extrabold">{{ job.title }}</h1>
+    <p class="mt-1 opacity-90">
+      <i class="fas fa-building"></i> <span class="font-semibold">{{ job.company }}</span>
+      &middot;
+      <i class="fas fa-map-marker-alt"></i> {{ job.location }}
+    </p>
+    <p class="text-sm opacity-75 mt-1">Posted on {{ job.posted_date|date:"F d, Y" }}</p>
+  </div>
+
+  <hr class="border-white opacity-25 mb-6" />
+
+  <div class="space-y-6">
+    <p><strong>Salary:</strong> {{ job.salary|default:"Not specified" }}</p>
+    <div>
+      <h2 class="text-xl font-semibold mb-2">Job Description</h2>
+      <div class="whitespace-pre-line leading-relaxed">{{ job.description }}</div>
+    </div>
+    {% if job.requirements %}
+      <div>
+        <h2 class="text-xl font-semibold mb-2">Requirements</h2>
+        <div class="whitespace-pre-line leading-relaxed">{{ job.requirements }}</div>
+      </div>
+    {% endif %}
+  </div>
+
+  <hr class="border-white opacity-25 my-6" />
+
+  <div>
+    {% if user.is_authenticated %}
+      <h2 class="text-2xl font-bold mb-4">Submit Your Application</h2>
+      <form action="{% url 'apply_job' job.id %}" method="POST" class="space-y-4">
+        {% csrf_token %}
+        <textarea
+          name="cover_letter" id="cover_letter" rows="5" required
+          placeholder="Explain why you're a great fit..."
+          class="w-full px-4 py-3 bg-white bg-opacity-20 placeholder-white placeholder-opacity-75 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white"
+        ></textarea>
+        <button
+          type="submit"
+          class="inline-flex items-center px-6 py-2 bg-yellow-400 text-purple-900 font-semibold rounded-lg hover:bg-yellow-500 transition"
+        >
+          <i class="fas fa-paper-plane mr-2"></i> Apply Now
+        </button>
+      </form>
+    {% else %}
+      <p class="text-center opacity-90">
+        <i class="fas fa-lock"></i>
+        Please <a href="{% url 'login' %}" class="underline hover:text-yellow-300">login</a> to apply.
+      </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

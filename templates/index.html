@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Your Next Job Is Just a Click Away{% endblock %}
+
+{% block content %}
+<!-- SEARCH SECTION -->
+<div class="bg-gradient-to-r from-purple-700 via-blue-900 to-indigo-800 text-white rounded-2xl shadow-lg p-8 mb-12">
+  <h1 class="text-3xl font-bold mb-6 text-center">Your Next Job Is Just a Click Away</h1>
+  <form method="get" class="flex max-w-2xl mx-auto">
+    {% csrf_token %}
+    <input
+      type="text"
+      name="search_query"
+      placeholder="e.g., Software Engineer, Dhaka"
+      value="{{ query }}"
+      class="flex-grow px-4 py-3 bg-white bg-opacity-20 placeholder-white placeholder-opacity-75 border-0 rounded-l-xl focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white"
+    />
+    <button
+      type="submit"
+      class="px-6 bg-yellow-400 text-purple-900 font-semibold rounded-r-xl hover:bg-yellow-500 transition"
+    >
+      Search with AI
+    </button>
+  </form>
+</div>
+
+{% if recommendations %}
+  <h2 class="text-2xl font-semibold text-gray-800 mb-6">AI Job Recommendations</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+    {% for rec in recommendations %}
+      <div class="bg-gradient-to-br from-purple-700 via-blue-900 to-indigo-800 text-white rounded-xl shadow-lg hover:shadow-2xl transform hover:scale-105 p-6 transition">
+        <h3 class="text-xl font-bold">{{ rec.title }}</h3>
+        <p class="text-sm opacity-90">{{ rec.company }} &middot; {{ rec.location }}</p>
+        <p class="mt-2 leading-relaxed">{{ rec.description|truncatewords:25 }}</p>
+        <p class="mt-3 text-sm font-semibold">Match Score: {{ rec.score }}%</p>
+        <a
+          href="{% url 'job_detail' rec.id %}"
+          class="inline-block mt-4 underline hover:text-yellow-300"
+        >View Details →</a>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<h2 class="text-2xl font-semibold text-gray-800 mb-6">All Job Listings</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% for job in page_obj %}
+    <div class="bg-gradient-to-br from-purple-700 via-blue-900 to-indigo-800 text-white rounded-xl shadow-lg hover:shadow-2xl transform hover:scale-105 p-6 transition">
+      <h3 class="text-xl font-bold">{{ job.title }}</h3>
+      <p class="text-sm opacity-90">{{ job.company }} &middot; {{ job.location }}</p>
+      <p class="mt-2">{{ job.description|truncatewords:25 }}</p>
+      <p class="mt-3 text-sm opacity-75">Posted on {{ job.posted_date|date:"F d, Y" }}</p>
+      <a
+        href="{% url 'job_detail' job.id %}"
+        class="inline-block mt-4 underline hover:text-yellow-300"
+      >View Details →</a>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- PAGINATION -->
+<div class="flex justify-center items-center space-x-2 mt-10">
+  {% if page_obj.has_previous %}
+    <a href="?page=1{% if query %}&search_query={{ query }}{% endif %}"
+       class="px-3 py-1 bg-white text-purple-800 rounded hover:bg-purple-50">&laquo; First</a>
+    <a href="?page={{ page_obj.previous_page_number }}{% if query %}&search_query={{ query }}{% endif %}"
+       class="px-3 py-1 bg-white text-purple-800 rounded hover:bg-purple-50">&lsaquo; Prev</a>
+  {% endif %}
+
+  {% for num in page_obj.paginator.page_range %}
+    {% if num == page_obj.number %}
+      <span class="px-3 py-1 bg-yellow-400 text-purple-900 rounded">{{ num }}</span>
+    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+      <a href="?page={{ num }}{% if query %}&search_query={{ query }}{% endif %}"
+         class="px-3 py-1 bg-white text-purple-800 rounded hover:bg-purple-50">{{ num }}</a>
+    {% endif %}
+  {% endfor %}
+
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{% if query %}&search_query={{ query }}{% endif %}"
+       class="px-3 py-1 bg-white text-purple-800 rounded hover:bg-purple-50">Next &rsaquo;</a>
+    <a href="?page={{ page_obj.paginator.num_pages }}{% if query %}&search_query={{ query }}{% endif %}"
+       class="px-3 py-1 bg-white text-purple-800 rounded hover:bg-purple-50">Last &raquo;</a>
+  {% endif %}
+</div>
+{% endblock %}

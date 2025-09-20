@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Post a Job{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-gradient-to-br from-purple-700 via-blue-900 to-indigo-800 text-white rounded-2xl shadow-2xl p-8">
+  <h1 class="text-3xl font-bold mb-6 text-center">Post a New Job</h1>
+  <form action="{% url 'job_create' %}" method="POST" class="space-y-6">
+    {% csrf_token %}
+    <div>
+      <label for="title" class="block font-semibold mb-1">Job Title</label>
+      <input
+        type="text" name="title" id="title" required
+        class="w-full px-4 py-3 bg-white bg-opacity-20 placeholder-white placeholder-opacity-75 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white"
+      />
+    </div>
+    <div>
+      <label for="company" class="block font-semibold mb-1">Company</label>
+      <input
+        type="text" name="company" id="company" required
+        class="w-full px-4 py-3 bg-white bg-opacity-20 placeholder-white placeholder-opacity-75 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white"
+      />
+    </div>
+    <div>
+      <label for="location" class="block font-semibold mb-1">Location</label>
+      <input
+        type="text" name="location" id="location" required
+        class="w-full px-4 py-3 bg-white bg-opacity-20 placeholder-white placeholder-opacity-75 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white"
+      />
+    </div>
+    <div>
+      <label for="salary" class="block font-semibold mb-1">Salary (Optional)</label>
+      <input
+        type="text" name="salary" id="salary"
+        class="w-full px-4 py-3 bg-white bg-opacity-20 placeholder-white placeholder-opacity-75 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white"
+      />
+    </div>
+    <div>
+      <label for="requirements" class="block font-semibold mb-1">Requirements</label>
+      <textarea
+        name="requirements" id="requirements" rows="4"
+        placeholder="List required skills, qualifications, etc."
+        class="w-full px-4 py-3 bg-white bg-opacity-20 placeholder-white placeholder-opacity-75 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white"
+      ></textarea>
+    </div>
+    <div>
+      <label for="description" class="block font-semibold mb-1">Description</label>
+      <textarea
+        name="description" id="description" rows="6" required
+        class="w-full px-4 py-3 bg-white bg-opacity-20 placeholder-white placeholder-opacity-75 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white"
+      ></textarea>
+    </div>
+    <button
+      type="submit"
+      class="w-full py-3 bg-yellow-400 text-purple-900 font-semibold rounded-lg hover:bg-yellow-500 transition"
+    >
+      Post Job
+    </button>
+  </form>
+</div>
+{% endblock %}
